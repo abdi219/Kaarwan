@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book a Trip | Kaarwan</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/kaarwan.css" />
+  </head>
+  <body>
+    <header class="site-header solid" id="siteHeader">
+      <div class="container nav-bar">
+        <a href="index.html" class="brand">Kaarwan</a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          Menu
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="index.html#gallery">Gallery</a>
+          <a href="packages.html">Packages</a>
+          <a href="booking.html" class="active auth-only-link" style="display: none">Book a Trip</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-actions" id="navAuthArea">
+          <a href="auth.html" class="btn btn-outline btn-sm" id="navLoginBtn">Sign In</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-banner">
+        <img src="images/pkg-cappadocia.jpg" alt="Sunrise balloons drifting over Cappadocia valleys" class="page-banner-bg" />
+        <div class="page-banner-overlay"></div>
+        <div class="container">
+          <span class="eyebrow">Trip Booking</span>
+          <h1>Book Your Trip</h1>
+          <p>
+            Sign in to your account and fill out the form below to confirm your trip.
+            Your booking is saved to your profile and our database.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <!-- Shown when user is NOT signed in -->
+        <div class="container" id="bookingGuestView" style="display: none">
+          <div class="booking-guest-gate">
+            <span class="eyebrow">Account Required</span>
+            <h2>Sign in to book your trip</h2>
+            <p id="guestSelectedPkgNote">
+              Please sign in or create a free Kaarwan account to book a tour package and
+              keep track of your reservations.
+            </p>
+            <div style="display: flex; justify-content: center; gap: 0.9rem; flex-wrap: wrap">
+              <a href="auth.html?redirect=booking.html" class="btn btn-accent" id="guestSignInLink">
+                Sign In / Create Account
+              </a>
+              <a href="packages.html" class="btn btn-outline">Back to Packages</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shown ONLY when user IS signed in -->
+        <div class="container two-col-layout" id="bookingMemberView">
+          <!-- Booking Form -->
+          <div class="form-card">
+            <h2 style="margin-bottom: 1.5rem">Traveler &amp; Trip Details</h2>
+
+            <div class="form-alert" id="bookingAlert"></div>
+
+            <form id="bookingForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label for="bookPackage">Tour Package</label>
+                  <select id="bookPackage" name="packageId" required>
+                    <!-- Populated from js/data.js -->
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="bookDate">Preferred Departure Date</label>
+                  <input type="date" id="bookDate" name="departureDate" required />
+                  <span class="field-error" id="errBookDate"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="bookTier">Accommodation Tier</label>
+                  <select id="bookTier" name="tier">
+                    <option value="1">Standard Boutique (Included)</option>
+                    <option value="1.25">Deluxe Heritage (+25%)</option>
+                    <option value="1.5">Private Luxury Suite (+50%)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="bookAdults">Adults</label>
+                  <input type="number" id="bookAdults" name="adults" min="1" max="15" value="2" />
+                </div>
+
+                <div class="form-group">
+                  <label for="bookChildren">Children (30% discount)</label>
+                  <input type="number" id="bookChildren" name="children" min="0" max="10" value="0" />
+                </div>
+
+                <div class="form-group">
+                  <label for="bookName">Full Name</label>
+                  <input type="text" id="bookName" name="fullName" placeholder="e.g. Zainab Malik" required />
+                  <span class="field-error" id="errBookName"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="bookEmail">Email Address</label>
+                  <input type="email" id="bookEmail" name="email" placeholder="you@example.com" required />
+                  <span class="field-error" id="errBookEmail"></span>
+                </div>
+
+                <div class="form-group full">
+                  <label for="bookPhone">Phone Number</label>
+                  <input type="tel" id="bookPhone" name="phone" placeholder="+92 300 1234567" required />
+                  <span class="field-error" id="errBookPhone"></span>
+                </div>
+
+                <div class="form-group full">
+                  <label for="bookNotes">Special Requests (Optional)</label>
+                  <textarea
+                    id="bookNotes"
+                    name="notes"
+                    rows="3"
+                    placeholder="Dietary preferences, room setup, or airport arrival details..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <!-- Shown when user is NOT signed in -->
+              <div class="auth-gate-box" id="bookingAuthGate" style="display: none">
+                <div>
+                  <h3>Please sign in to complete your booking</h3>
+                  <p>
+                    You need a Kaarwan account so we can save your trip and send your
+                    booking details.
+                  </p>
+                </div>
+                <a href="auth.html?redirect=booking.html" class="btn btn-accent" id="gateSignInBtn">
+                  Sign In to Book
+                </a>
+              </div>
+
+              <!-- Shown when user IS signed in -->
+              <button
+                type="submit"
+                class="btn btn-primary"
+                id="bookingSubmitBtn"
+                style="margin-top: 1.5rem; width: 100%"
+              >
+                Confirm Booking
+              </button>
+            </form>
+          </div>
+
+          <!-- Sticky Live Summary -->
+          <aside class="summary-card">
+            <img
+              id="summaryImg"
+              src="images/pkg-hunza.jpg"
+              alt="Selected package preview"
+              style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; margin-bottom: 1.25rem"
+            />
+            <span class="eyebrow" id="summaryRegion">Northern Pakistan</span>
+            <h3 id="summaryTitle" style="margin-bottom: 0.4rem">Autumn in Hunza &amp; Attabad</h3>
+            <p id="summaryDuration" style="font-size: 0.88rem; margin-bottom: 1.25rem">
+              6 Days / 5 Nights
+            </p>
+
+            <div class="calc-line">
+              <span>Adults</span>
+              <span id="sumAdults">2</span>
+            </div>
+            <div class="calc-line">
+              <span>Children</span>
+              <span id="sumChildren">0</span>
+            </div>
+            <div class="calc-line">
+              <span>Stay Tier</span>
+              <span id="sumTier">Standard Boutique</span>
+            </div>
+            <div class="calc-line">
+              <span>Departure</span>
+              <span id="sumDate">Not selected</span>
+            </div>
+
+            <div class="calc-total">
+              <span>Total Price</span>
+              <strong id="sumTotal">$960</strong>
+            </div>
+            <p style="font-size: 0.8rem">
+              No upfront payment required today. Our travel coordinator will follow up with
+              your full itinerary voucher.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Saved Bookings from LocalStorage (Week 13) -->
+      <section class="section section-surface" id="saved-bookings">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Your Trips</span>
+              <h2>Saved Bookings</h2>
+              <p>Reservations stored locally in your browser.</p>
+            </div>
+          </div>
+
+          <div class="bookings-list" id="savedBookingsList">
+            <!-- Populated by js/booking.js -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="padding-top: 0">
+          <span>&copy; 2026 Kaarwan Travels &amp; Tours.</span>
+          <span><a href="index.html">Back to Home</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/booking.js"></script>
+  </body>
+</html>

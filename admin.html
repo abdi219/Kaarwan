@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel | Kaarwan</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/kaarwan.css" />
+  </head>
+  <body>
+    <header class="site-header solid" id="siteHeader">
+      <div class="container nav-bar">
+        <a href="index.html" class="brand">Kaarwan</a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          Menu
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="packages.html">Packages</a>
+          <a href="contact.html">Contact</a>
+          <a href="admin.html" class="active">Admin</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="/database" class="btn btn-outline btn-sm">Raw NoSQL JSON</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-banner">
+        <img src="images/pkg-kyoto.jpg" alt="Admin backdrop" class="page-banner-bg" />
+        <div class="page-banner-overlay"></div>
+        <div class="container">
+          <span class="eyebrow">Management Dashboard</span>
+          <h1>Kaarwan Admin Panel</h1>
+          <p>
+            View and manage real bookings, contact messages, reviews, and registered users
+            stored in our NoSQL database (/db).
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <!-- Admin Sign-In Gate -->
+          <div class="form-card" id="adminLoginCard" style="max-width: 480px; margin-inline: auto">
+            <h2 style="margin-bottom: 0.35rem">Admin Sign In</h2>
+            <p style="margin-bottom: 1.35rem; font-size: 0.9rem">
+              Sign in with the staff account to manage bookings and messages.
+            </p>
+
+            <div class="form-alert" id="adminAlert"></div>
+
+            <form id="adminLoginForm" novalidate>
+              <div class="form-group" style="margin-bottom: 1rem">
+                <label for="adminEmail">Admin Email</label>
+                <input type="email" id="adminEmail" placeholder="admin@kaarwan.pk" required />
+              </div>
+              <div class="form-group" style="margin-bottom: 1.3rem">
+                <label for="adminPassword">Password</label>
+                <input type="password" id="adminPassword" placeholder="Enter password" required />
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%">
+                Open Admin Panel
+              </button>
+
+              <div class="demo-account-box">
+                <p>
+                  <strong>Demo Admin Account</strong><br />
+                  <code>admin@kaarwan.pk</code> &middot; <code>admin123</code>
+                </p>
+                <div style="display: flex; gap: 0.45rem; flex-wrap: wrap">
+                  <button type="button" class="btn btn-outline btn-sm" id="fillAdminBtn">
+                    Autofill
+                  </button>
+                  <button type="button" class="btn btn-accent btn-sm" id="quickAdminBtn">
+                    Quick Login
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Live Admin Dashboard -->
+          <div id="adminDashboard" style="display: none">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.8rem">
+              <div>
+                <h2>Live Database Overview</h2>
+                <p style="font-size: 0.9rem">All changes update the NoSQL JSON files in real time.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="adminLogoutBtn">
+                Sign Out Admin
+              </button>
+            </div>
+
+            <div class="admin-stats-grid">
+              <div class="admin-stat-box">
+                <strong id="statBookings">0</strong>
+                <span>Total Bookings</span>
+              </div>
+              <div class="admin-stat-box">
+                <strong id="statRevenue">$0</strong>
+                <span>Total Value</span>
+              </div>
+              <div class="admin-stat-box">
+                <strong id="statMessages">0</strong>
+                <span>Messages &amp; Reviews</span>
+              </div>
+              <div class="admin-stat-box">
+                <strong id="statUsers">0</strong>
+                <span>Registered Accounts</span>
+              </div>
+            </div>
+
+            <div class="profile-tabs" id="adminTabs">
+              <button type="button" class="profile-tab-btn active" data-panel="adminBookingsPanel">
+                Bookings
+              </button>
+              <button type="button" class="profile-tab-btn" data-panel="adminMessagesPanel">
+                Messages &amp; Reviews
+              </button>
+              <button type="button" class="profile-tab-btn" data-panel="adminUsersPanel">
+                Registered Users
+              </button>
+            </div>
+
+            <!-- Bookings Table -->
+            <div id="adminBookingsPanel">
+              <div class="table-wrap">
+                <table class="comparison-table">
+                  <thead>
+                    <tr>
+                      <th>Ref</th>
+                      <th>Traveler</th>
+                      <th>Package</th>
+                      <th>Date</th>
+                      <th>Total</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminBookingsBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Messages & Reviews Grid -->
+            <div id="adminMessagesPanel" style="display: none">
+              <div class="reviews-list-grid" id="adminMessagesGrid"></div>
+            </div>
+
+            <!-- Users Table -->
+            <div id="adminUsersPanel" style="display: none">
+              <div class="table-wrap">
+                <table class="comparison-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Phone</th>
+                      <th>Saved Places</th>
+                      <th>Joined</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminUsersBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

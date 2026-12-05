@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kaarwan | Curated Travel &amp; Tour Packages</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/kaarwan.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <header class="site-header transparent" id="siteHeader">
+      <div class="container nav-bar">
+        <a href="index.html" class="brand">Kaarwan</a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          Menu
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html" class="active">Home</a>
+          <a href="#gallery">Gallery</a>
+          <a href="packages.html">Packages</a>
+          <a href="booking.html" class="auth-only-link" style="display: none">Book a Trip</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-actions" id="navAuthArea">
+          <a href="auth.html" class="btn btn-outline-light btn-sm">Sign In</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Full-Viewport Seamless Dual-Video Hero -->
+      <section class="hero">
+        <video
+          id="heroVideoA"
+          class="hero-video"
+          autoplay
+          muted
+          playsinline
+          poster="images/hero-landscape.jpg"
+        >
+          <source src="images/hero-video.mp4" type="video/mp4" />
+        </video>
+        <video
+          id="heroVideoB"
+          class="hero-video is-hidden"
+          muted
+          playsinline
+          preload="auto"
+          poster="images/hero-landscape.jpg"
+        >
+          <source src="images/hero-video.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-inner">
+          <div class="hero-layout">
+            <div class="hero-box">
+              <span class="hero-kicker">Kaarwan Travels &amp; Tours</span>
+              <h1>Easy, relaxing trips to mountains and beaches.</h1>
+              <p class="hero-subtitle">
+                Plan your next vacation with trusted local guides, comfortable hotels,
+                and clear prices with no hidden fees.
+              </p>
+              <div class="hero-actions">
+                <a href="#gallery" class="btn btn-accent">Explore Places</a>
+                <a href="#cost-estimator" class="hero-text-action">
+                  Calculate Trip Cost &rarr;
+                </a>
+              </div>
+            </div>
+
+            <aside class="hero-postcard" data-view-pkg="hunza">
+              <img src="images/pkg-hunza.jpg" alt="Hunza Valley trip" />
+              <div>
+                <div class="hero-postcard-meta">Next Trip &middot; Oct 14</div>
+                <h4>Hunza Valley</h4>
+                <p>6 Days &middot; From $480 / person</p>
+              </div>
+            </aside>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <strong>6 Popular Trips</strong>
+              <span>Pakistan, Europe &amp; Asia</span>
+            </div>
+            <div class="hero-metric">
+              <strong>12 Max Travelers</strong>
+              <span>Comfortable small groups</span>
+            </div>
+            <div class="hero-metric">
+              <strong>4.9 / 5 Rating</strong>
+              <span>Happy traveler reviews</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pinterest-Style Irregular Organic City Gallery -->
+      <section class="section" id="gallery">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="eyebrow">Photo Gallery</span>
+              <h2>Postcards from Our Routes</h2>
+              <p>
+                Click any photo to see the full day-by-day trip plan, or filter by trip
+                type.
+              </p>
+            </div>
+            <div class="gallery-controls" id="galleryFilters">
+              <button type="button" class="filter-btn active" data-cat="all">All Places</button>
+              <button type="button" class="filter-btn" data-cat="Mountains">Mountains</button>
+              <button type="button" class="filter-btn" data-cat="Beach">Beach</button>
+              <button type="button" class="filter-btn" data-cat="Culture">Culture</button>
+            </div>
+          </div>
+
+          <div class="pinterest-gallery reveal" id="pinterestGallery">
+            <!-- Populated by js/main.js with sculpted organic frames -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Full-Bleed Photo Story Band (Non-Generic Narrative Layout) -->
+      <section class="photo-band">
+        <img
+          src="images/pkg-amalfi.jpg"
+          alt="Sunlit coastal cliffs overlooking the sea"
+          class="photo-band-bg"
+        />
+        <div class="photo-band-overlay"></div>
+
+        <div class="container photo-band-inner reveal">
+          <div>
+            <span class="eyebrow" style="color: var(--sand)">How Kaarwan Works</span>
+            <h2>Simple trip planning with friendly local guides.</h2>
+            <p style="margin-bottom: 1.6rem; max-width: 48ch">
+              We work directly with trusted hotels, drivers, and local guides so your
+              trip is safe, comfortable, and easy to book.
+            </p>
+            <a href="packages.html" class="btn btn-light">See All Packages</a>
+          </div>
+
+          <div class="journey-steps">
+            <div class="journey-step">
+              <span class="step-num">01</span>
+              <div>
+                <strong>Pick Your Destination</strong>
+                <span>Browse ready-made trips across Pakistan, Europe, and Asia.</span>
+              </div>
+            </div>
+            <div class="journey-step">
+              <span class="step-num">02</span>
+              <div>
+                <strong>Check Your Total Cost</strong>
+                <span>Use the Trip Calculator below to see clear prices before booking.</span>
+              </div>
+            </div>
+            <div class="journey-step">
+              <span class="step-num">03</span>
+              <div>
+                <strong>Sign In &amp; Confirm Booking</strong>
+                <span>Sign in to your account to book your trip and save your favorite places.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Destination Spotlight -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="eyebrow">Top Places</span>
+              <h2>Destination Spotlight</h2>
+              <p>Click a place to see the best time to visit, trip length, and starting price.</p>
+            </div>
+          </div>
+
+          <div class="atlas-grid reveal">
+            <div class="atlas-list" id="spotlightTabs">
+              <button type="button" class="atlas-item active" data-id="hunza">
+                <img src="images/pkg-hunza.jpg" alt="Hunza Valley" class="atlas-thumb" />
+                <div class="atlas-item-text">
+                  <span class="atlas-name">Hunza Valley</span>
+                  <span class="atlas-region">Northern Pakistan &middot; 6 Days</span>
+                </div>
+                <span class="atlas-arrow">&rarr;</span>
+              </button>
+              <button type="button" class="atlas-item" data-id="amalfi">
+                <img src="images/pkg-amalfi.jpg" alt="Amalfi Coast" class="atlas-thumb" />
+                <div class="atlas-item-text">
+                  <span class="atlas-name">Amalfi Coast</span>
+                  <span class="atlas-region">Italy &middot; 7 Days</span>
+                </div>
+                <span class="atlas-arrow">&rarr;</span>
+              </button>
+              <button type="button" class="atlas-item" data-id="kyoto">
+                <img src="images/pkg-kyoto.jpg" alt="Kyoto" class="atlas-thumb" />
+                <div class="atlas-item-text">
+                  <span class="atlas-name">Kyoto</span>
+                  <span class="atlas-region">Japan &middot; 8 Days</span>
+                </div>
+                <span class="atlas-arrow">&rarr;</span>
+              </button>
+              <button type="button" class="atlas-item" data-id="cappadocia">
+                <img src="images/pkg-cappadocia.jpg" alt="Cappadocia" class="atlas-thumb" />
+                <div class="atlas-item-text">
+                  <span class="atlas-name">Cappadocia</span>
+                  <span class="atlas-region">Turkey &middot; 5 Days</span>
+                </div>
+                <span class="atlas-arrow">&rarr;</span>
+              </button>
+            </div>
+
+            <article class="atlas-stage">
+              <img
+                id="spotlightImg"
+                src="images/pkg-hunza.jpg"
+                alt="Hunza Valley in autumn"
+              />
+              <div class="atlas-stage-scrim"></div>
+              <div class="atlas-details">
+                <span class="eyebrow" style="color: var(--sand)" id="spotlightRegion">Northern Pakistan</span>
+                <h3 id="spotlightTitle">Autumn in Hunza &amp; Attabad</h3>
+                <p id="spotlightDesc" style="margin-top: 0.45rem">
+                  Drive the Karakoram Highway past glacial rivers, walk through golden
+                  apricot groves in Karimabad, and wake to views of Rakaposhi.
+                </p>
+                <div class="atlas-facts">
+                  <div>
+                    <strong>Duration</strong>
+                    <span id="spotlightDuration">6 Days / 5 Nights</span>
+                  </div>
+                  <div>
+                    <strong>Best Season</strong>
+                    <span id="spotlightSeason">April – October</span>
+                  </div>
+                  <div>
+                    <strong>Starting From</strong>
+                    <span id="spotlightPrice">$480 / person</span>
+                  </div>
+                </div>
+                <a
+                  href="booking.html?package=hunza"
+                  class="btn btn-light btn-sm"
+                  id="spotlightBookLink"
+                >
+                  Reserve This Route
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Trip Cost Estimator (Week 10 JS Calculator) -->
+      <section class="section section-surface" id="cost-estimator">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Trip Planner</span>
+              <h2>Trip Cost Calculator</h2>
+              <p>
+                Pick a place, hotel type, and number of people to see your total price right
+                away.
+              </p>
+            </div>
+          </div>
+
+          <div class="concierge-grid">
+            <div>
+              <span class="choice-label">1. Pick a Place</span>
+              <div class="dest-picker" id="destPicker">
+                <!-- Populated by js/main.js -->
+              </div>
+
+              <span class="choice-label">2. Hotel Type</span>
+              <div class="tier-picker" id="tierPicker">
+                <button type="button" class="tier-btn active" data-mult="1" data-label="Standard Hotel">
+                  <strong>Standard</strong>
+                  <span>Included in base price</span>
+                </button>
+                <button type="button" class="tier-btn" data-mult="1.25" data-label="Deluxe Hotel">
+                  <strong>Deluxe</strong>
+                  <span>+25% upgraded room</span>
+                </button>
+                <button type="button" class="tier-btn" data-mult="1.5" data-label="Luxury Suite">
+                  <strong>Luxury</strong>
+                  <span>+50% private suite</span>
+                </button>
+              </div>
+
+              <span class="choice-label">3. Travelers</span>
+              <div class="stepper-row">
+                <div class="stepper-box">
+                  <div>
+                    <strong>Adults</strong>
+                    <div style="font-size: 0.78rem; color: var(--muted)">Full rate</div>
+                  </div>
+                  <div class="stepper-controls">
+                    <button type="button" class="step-btn" data-step="adults" data-dir="-1">&minus;</button>
+                    <strong id="countAdults">2</strong>
+                    <button type="button" class="step-btn" data-step="adults" data-dir="1">+</button>
+                  </div>
+                </div>
+
+                <div class="stepper-box">
+                  <div>
+                    <strong>Children</strong>
+                    <div style="font-size: 0.78rem; color: var(--muted)">30% discount</div>
+                  </div>
+                  <div class="stepper-controls">
+                    <button type="button" class="step-btn" data-step="children" data-dir="-1">&minus;</button>
+                    <strong id="countChildren">0</strong>
+                    <button type="button" class="step-btn" data-step="children" data-dir="1">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <span class="choice-label">4. Optional Add-ons</span>
+              <div class="addon-pills">
+                <label class="addon-toggle">
+                  <input type="checkbox" class="calc-addon" value="95" />
+                  Private Airport Transfer ($95)
+                </label>
+                <label class="addon-toggle">
+                  <input type="checkbox" class="calc-addon" value="140" />
+                  Guided Excursion Pass ($140)
+                </label>
+                <label class="addon-toggle">
+                  <input type="checkbox" class="calc-addon" value="65" />
+                  Travel Protection ($65)
+                </label>
+              </div>
+            </div>
+
+            <aside class="ledger-card">
+              <h3>Cost Summary</h3>
+              <div class="ledger-row">
+                <span>Route</span>
+                <span id="estPkgName">Autumn in Hunza &amp; Attabad</span>
+              </div>
+              <div class="ledger-row">
+                <span>Stay Tier</span>
+                <span id="estTierName">Boutique Stay</span>
+              </div>
+              <div class="ledger-row">
+                <span>Per Adult</span>
+                <span id="estPerAdult">$480</span>
+              </div>
+              <div class="ledger-row">
+                <span>Travelers Subtotal</span>
+                <span id="estBase">$960</span>
+              </div>
+              <div class="ledger-row">
+                <span>Add-ons</span>
+                <span id="estAddons">$0</span>
+              </div>
+
+              <div class="ledger-total">
+                <span>Estimated Total</span>
+                <strong id="estTotal">$960</strong>
+              </div>
+
+              <a
+                href="booking.html?package=hunza"
+                class="btn btn-accent"
+                style="width: 100%"
+                id="estBookBtn"
+              >
+                Continue to Booking
+              </a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Traveler Stories Bento Grid -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="eyebrow">Reviews</span>
+              <h2>What Our Travelers Say</h2>
+              <p>Real feedback from people who traveled with Kaarwan.</p>
+            </div>
+            <a href="contact.html" class="text-link">Write a review &rarr;</a>
+          </div>
+
+          <div class="stories-bento reveal">
+            <article class="story-photo-card">
+              <img src="images/pkg-hunza.jpg" alt="Hunza autumn orchards" loading="lazy" />
+              <div class="story-photo-scrim"></div>
+              <div class="story-photo-body">
+                <p>
+                  &ldquo;Nothing felt rushed. Our driver in Hunza knew every quiet orchard
+                  viewpoint, and the lodge above Karimabad was unforgettable.&rdquo;
+                </p>
+                <div class="note-author">Ayesha &amp; Bilal &middot; Hunza Valley</div>
+              </div>
+            </article>
+
+            <article class="story-text-card">
+              <div>
+                <span class="story-tag">Kyoto Quiet Heritage &middot; 5.0 / 5</span>
+                <p class="note-quote">
+                  &ldquo;Having the Kyoto ryokan, express rail passes, and an early-morning
+                  Higashiyama guide arranged in one seamless itinerary meant we actually
+                  experienced Japan instead of staring at train timetables.&rdquo;
+                </p>
+              </div>
+              <div class="note-author">Hamza Tariq &middot; Islamabad</div>
+            </article>
+
+            <article class="story-text-card sand-tint">
+              <div>
+                <span class="story-tag">Swiss Alpine Rail &middot; 4.9 / 5</span>
+                <p class="note-quote">
+                  &ldquo;Crossing the alpine viaducts from Lucerne to Zermatt with every
+                  hotel steps from the station made traveling with family effortless.&rdquo;
+                </p>
+              </div>
+              <div class="note-author">Zainab &amp; Family &middot; Lahore</div>
+            </article>
+
+            <article class="story-photo-card">
+              <img src="images/pkg-santorini.jpg" alt="Santorini golden sunset" loading="lazy" />
+              <div class="story-photo-scrim"></div>
+              <div class="story-photo-body">
+                <p>
+                  &ldquo;Watching sunset over the caldera from our quiet Imerovigli terrace
+                  away from the crowds was the highlight of our year.&rdquo;
+                </p>
+                <div class="note-author">Usman Farooq &middot; Santorini Retreat</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Package Detail Modal -->
+    <div class="modal-backdrop" id="packageModal" aria-hidden="true">
+      <div class="modal-dialog" role="dialog" aria-modal="true">
+        <button type="button" class="modal-close" id="closeModalBtn">Close</button>
+        <img src="" alt="" class="modal-hero-img" id="modalImg" />
+        <div class="modal-content">
+          <span class="eyebrow" id="modalRegion"></span>
+          <h2 id="modalTitle"></h2>
+          <p id="modalDesc" style="margin-top: 0.5rem"></p>
+
+          <h3 style="margin-top: 1.4rem">Day-by-Day Itinerary</h3>
+          <ul class="itinerary-list" id="modalItinerary"></ul>
+
+          <div class="card-footer">
+            <div class="card-price">
+              <span id="modalPrice"></span>
+              <small>per person</small>
+            </div>
+            <a href="booking.html" class="btn btn-primary" id="modalBookBtn">
+              Book This Package
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">Kaarwan</div>
+            <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem">
+              Curated travel and tour packages built with local guides, transparent
+              pricing, and comfortable pacing.
+            </p>
+          </div>
+
+          <div>
+            <h4>Pages</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="packages.html">All Packages</a></li>
+              <li><a href="booking.html">Book a Trip</a></li>
+              <li><a href="contact.html">Contact &amp; Feedback</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Account &amp; Admin</h4>
+            <ul class="footer-links">
+              <li><a href="auth.html">My Account</a></li>
+              <li><a href="admin.html">Admin Panel</a></li>
+              <li><a href="/database">NoSQL Database Viewer</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Lahore Studio</h4>
+            <ul class="footer-links">
+              <li>14-B MM Alam Road, Gulberg III, Lahore</li>
+              <li>Mon – Sat, 10:00 AM – 6:00 PM</li>
+              <li>hello@kaarwantravels.pk</li>
+              <li>+92 42 3578 4210</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 Kaarwan Travels &amp; Tours.</span>
+          <span>Web Development Technologies Project (CDE6501)</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

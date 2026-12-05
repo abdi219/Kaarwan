@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Account | Kaarwan</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/kaarwan.css" />
+  </head>
+  <body>
+    <header class="site-header solid" id="siteHeader">
+      <div class="container nav-bar">
+        <a href="index.html" class="brand">Kaarwan</a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          Menu
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="index.html#gallery">Gallery</a>
+          <a href="packages.html">Packages</a>
+          <a href="booking.html" class="auth-only-link" style="display: none">Book a Trip</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-actions" id="navAuthArea">
+          <a href="auth.html" class="btn btn-outline btn-sm">Sign In</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="auth-backdrop-section">
+        <img src="images/pkg-santorini.jpg" alt="" class="auth-bg-photo" aria-hidden="true" />
+
+        <div class="container">
+          <!-- Guest View: Redesigned Sign In / Create Account Card -->
+          <div class="auth-portal-card" id="authFormsShell">
+            <aside class="auth-brand-side">
+              <div>
+                <img
+                  src="images/pkg-hunza.jpg"
+                  alt="Hunza Valley mountains"
+                  class="auth-arch-photo"
+                />
+                <span class="eyebrow" style="color: var(--sand); margin-top: 1.35rem">
+                  Kaarwan Account
+                </span>
+                <h2>Book trips and manage your travel plans easily.</h2>
+                <p>
+                  Create a free account in seconds. Your bookings and saved places stay
+                  private to your own profile.
+                </p>
+              </div>
+
+              <ul class="auth-perks">
+                <li><span class="perk-dot"></span> Book any tour package online</li>
+                <li><span class="perk-dot"></span> Save favorite places to your wishlist</li>
+                <li><span class="perk-dot"></span> View or cancel trips anytime</li>
+              </ul>
+            </aside>
+
+            <div class="auth-form-side">
+              <div class="auth-segmented">
+                <button type="button" class="auth-tab active" id="tabLogin">Sign In</button>
+                <button type="button" class="auth-tab" id="tabRegister">Create Account</button>
+              </div>
+
+              <div class="form-alert" id="authAlert"></div>
+
+              <!-- Sign In Form -->
+              <form id="loginForm" novalidate>
+                <h3 style="margin-bottom: 0.25rem">Welcome back</h3>
+                <p style="font-size: 0.88rem; margin-bottom: 1.35rem">
+                  Enter your email and password to open your account.
+                </p>
+
+                <div class="form-group" style="margin-bottom: 1rem">
+                  <label for="loginEmail">Email Address</label>
+                  <input type="email" id="loginEmail" placeholder="you@example.com" required />
+                  <span class="field-error" id="errLoginEmail"></span>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1.35rem">
+                  <label for="loginPassword">Password</label>
+                  <div class="password-wrap">
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required />
+                    <button type="button" class="toggle-pass-btn" data-toggle-pass="loginPassword">
+                      Show
+                    </button>
+                  </div>
+                  <span class="field-error" id="errLoginPassword"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%">
+                  Sign In
+                </button>
+
+                <div class="demo-account-box">
+                  <p>
+                    <strong>Demo Account (Abdullah Professional)</strong><br />
+                    <code>abdullah@kaarwan.pk</code> &middot; <code>travel123</code>
+                  </p>
+                  <div style="display: flex; gap: 0.45rem; flex-wrap: wrap">
+                    <button type="button" class="btn btn-outline btn-sm" id="fillDemoBtn">
+                      Autofill
+                    </button>
+                    <button type="button" class="btn btn-accent btn-sm" id="instantDemoBtn">
+                      Quick Login
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <!-- Compact 2-Column Sign Up Form (Matches Sign In Height) -->
+              <form id="registerForm" style="display: none" novalidate>
+                <h3 style="margin-bottom: 0.25rem">Create your account</h3>
+                <p style="font-size: 0.86rem; margin-bottom: 1.15rem">
+                  New accounts start fresh with 0 bookings and 0 saved places.
+                </p>
+
+                <div class="auth-form-grid">
+                  <div class="form-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" placeholder="e.g. Abdullah Professional" required />
+                    <span class="field-error" id="errRegName"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" placeholder="you@example.com" required />
+                    <span class="field-error" id="errRegEmail"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="regPassword">Password (6+ chars)</label>
+                    <div class="password-wrap">
+                      <input type="password" id="regPassword" placeholder="Password" required />
+                      <button type="button" class="toggle-pass-btn" data-toggle-pass="regPassword">
+                        Show
+                      </button>
+                    </div>
+                    <span class="field-error" id="errRegPassword"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="regConfirm">Confirm Password</label>
+                    <input type="password" id="regConfirm" placeholder="Re-enter password" required />
+                    <span class="field-error" id="errRegConfirm"></span>
+                  </div>
+                </div>
+
+                <div style="margin-bottom: 1rem">
+                  <div class="strength-meter">
+                    <div class="strength-bar" id="strengthBar"></div>
+                  </div>
+                  <span class="strength-text" id="strengthText"></span>
+                </div>
+
+                <button type="submit" class="btn btn-accent" style="width: 100%">
+                  Create Account
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Logged-In View: Redesigned Profile Workspace -->
+          <div class="profile-portal" id="travelerDashboard" style="display: none">
+            <div class="profile-cover">
+              <img src="images/hero-landscape.jpg" alt="" class="profile-cover-bg" />
+              <div class="profile-cover-scrim"></div>
+              <div class="profile-cover-inner">
+                <div class="profile-identity">
+                  <div class="profile-avatar" id="dashAvatar">A</div>
+                  <div>
+                    <span class="eyebrow" style="color: var(--sand); margin-bottom: 0.25rem">
+                      Member Since <span id="dashMemberSince">2026</span>
+                    </span>
+                    <h2 id="dashUserName">Welcome back</h2>
+                    <p id="dashUserEmail"></p>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap">
+                  <a href="booking.html" class="btn btn-accent btn-sm">Book a New Trip</a>
+                  <button type="button" class="btn btn-outline-light btn-sm" id="dashLogoutBtn">
+                    Sign Out
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-workspace">
+              <aside class="profile-sidebar" id="profileTabs">
+                <button type="button" class="profile-nav-btn active" data-panel="panelBookings">
+                  <span>My Booked Trips</span>
+                  <span class="nav-count-badge" id="dashBookingCount">0</span>
+                </button>
+                <button type="button" class="profile-nav-btn" data-panel="panelSaved">
+                  <span>Saved Places</span>
+                  <span class="nav-count-badge" id="dashSavedCount">0</span>
+                </button>
+                <button type="button" class="profile-nav-btn" data-panel="panelSettings">
+                  <span>Account Settings</span>
+                </button>
+                <div class="profile-sidebar-divider"></div>
+                <a href="packages.html" class="profile-nav-btn">
+                  <span>Browse Packages &rarr;</span>
+                </a>
+              </aside>
+
+              <div class="profile-main-panel">
+                <!-- Panel 1: Booked Trips -->
+                <div id="panelBookings">
+                  <h3 style="margin-bottom: 0.3rem">My Booked Trips</h3>
+                  <p style="font-size: 0.88rem; margin-bottom: 1.2rem">
+                    Trips booked under your account appear here.
+                  </p>
+                  <div class="bookings-list" id="dashBookingsList"></div>
+                </div>
+
+                <!-- Panel 2: Saved Places -->
+                <div id="panelSaved" style="display: none">
+                  <h3 style="margin-bottom: 0.3rem">Saved Places</h3>
+                  <p style="font-size: 0.88rem; margin-bottom: 1.2rem">
+                    Favorite destinations saved to your profile.
+                  </p>
+                  <div class="saved-places-grid" id="dashWishlistGrid"></div>
+                </div>
+
+                <!-- Panel 3: Account Settings -->
+                <div id="panelSettings" style="display: none">
+                  <h3 style="margin-bottom: 0.3rem">Account Settings</h3>
+                  <p style="font-size: 0.88rem; margin-bottom: 1.35rem">
+                    Update your name or phone number. Saved directly to our database.
+                  </p>
+
+                  <div class="form-alert" id="profileAlert"></div>
+
+                  <form id="profileSettingsForm" style="max-width: 480px" novalidate>
+                    <div class="form-group" style="margin-bottom: 1rem">
+                      <label for="profName">Full Name</label>
+                      <input type="text" id="profName" required />
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem">
+                      <label for="profEmail">Email Address</label>
+                      <input type="email" id="profEmail" disabled />
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1.35rem">
+                      <label for="profPhone">Phone Number</label>
+                      <input type="tel" id="profPhone" placeholder="+92 300 1234567" />
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Package Quick-View Modal -->
+    <div class="modal-backdrop" id="packageModal" aria-hidden="true">
+      <div class="modal-dialog" role="dialog" aria-modal="true">
+        <button type="button" class="modal-close" id="closeModalBtn">Close</button>
+        <img src="" alt="" class="modal-hero-img" id="modalImg" />
+        <div class="modal-content">
+          <span class="eyebrow" id="modalRegion"></span>
+          <h2 id="modalTitle"></h2>
+          <p id="modalDesc" style="margin-top: 0.5rem"></p>
+          <h3 style="margin-top: 1.4rem">Day-by-Day Trip Plan</h3>
+          <ul class="itinerary-list" id="modalItinerary"></ul>
+          <div class="card-footer">
+            <div class="card-price">
+              <span id="modalPrice"></span>
+              <small>per person</small>
+            </div>
+            <a href="booking.html" class="btn btn-primary" id="modalBookBtn">
+              Book This Trip
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

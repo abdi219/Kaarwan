@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tour Packages | Kaarwan</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/kaarwan.css" />
+  </head>
+  <body>
+    <header class="site-header solid" id="siteHeader">
+      <div class="container nav-bar">
+        <a href="index.html" class="brand">Kaarwan</a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          Menu
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="index.html#gallery">Gallery</a>
+          <a href="packages.html" class="active">Packages</a>
+          <a href="booking.html" class="auth-only-link" style="display: none">Book a Trip</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-actions" id="navAuthArea">
+          <a href="auth.html" class="btn btn-outline btn-sm" id="navLoginBtn">Sign In</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-banner">
+        <img src="images/pkg-swiss.jpg" alt="Swiss alpine railway crossing stone viaduct" class="page-banner-bg" />
+        <div class="page-banner-overlay"></div>
+        <div class="container">
+          <span class="eyebrow">All Trips</span>
+          <h1>Tour Packages</h1>
+          <p>
+            Search by region or price. Every package includes comfortable hotels, daily
+            breakfast, and local guided tours.
+          </p>
+        </div>
+      </section>
+
+      <!-- Filter Bar & Packages Grid -->
+      <section class="section">
+        <div class="container">
+          <div class="filter-bar">
+            <div class="filter-pills" id="regionFilters">
+              <button type="button" class="filter-btn active" data-region="all">All Regions</button>
+              <button type="button" class="filter-btn" data-region="Northern Pakistan">Northern Pakistan</button>
+              <button type="button" class="filter-btn" data-region="Europe">Europe</button>
+              <button type="button" class="filter-btn" data-region="Asia">Asia</button>
+              <button type="button" class="filter-btn" data-region="Middle East">Middle East</button>
+            </div>
+
+            <div class="filter-controls">
+              <input
+                type="search"
+                id="packageSearch"
+                placeholder="Search destination..."
+                aria-label="Search destination"
+              />
+              <select id="packageSort" aria-label="Sort packages">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="duration-asc">Duration: Shortest First</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="packages-grid" id="allPackagesGrid">
+            <!-- Populated dynamically by js/packages.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparison Table (Course Outline: Tables) -->
+      <section class="section section-surface">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">At a Glance</span>
+              <h2>Compare All Packages</h2>
+              <p>Side-by-side overview of duration, accommodation, pacing, and pricing.</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Package</th>
+                  <th>Region</th>
+                  <th>Duration</th>
+                  <th>Accommodation</th>
+                  <th>Meals Included</th>
+                  <th>Price / Person</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="comparisonTableBody">
+                <!-- Populated dynamically by js/packages.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Package Detail Modal -->
+    <div class="modal-backdrop" id="packageModal" aria-hidden="true">
+      <div class="modal-dialog" role="dialog" aria-modal="true">
+        <button type="button" class="modal-close" id="closeModalBtn">Close</button>
+        <img src="" alt="" class="modal-hero-img" id="modalImg" />
+        <div class="modal-content">
+          <span class="eyebrow" id="modalRegion"></span>
+          <h2 id="modalTitle"></h2>
+          <p id="modalDesc" style="margin-top: 0.65rem"></p>
+
+          <h3 style="margin-top: 1.5rem">Sample Itinerary</h3>
+          <ul class="itinerary-list" id="modalItinerary"></ul>
+
+          <div class="card-footer">
+            <div class="card-price">
+              <span id="modalPrice"></span>
+              <small>per person &middot; twin sharing</small>
+            </div>
+            <a href="booking.html" class="btn btn-accent" id="modalBookBtn">
+              Book This Package
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">Kaarwan</div>
+            <p style="color: rgba(255, 255, 255, 0.72); font-size: 0.92rem">
+              Curated travel and tour packages crafted with local insight, honest pricing,
+              and unhurried pacing.
+            </p>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="packages.html">All Packages</a></li>
+              <li><a href="booking.html">Book a Trip</a></li>
+              <li><a href="contact.html">Contact &amp; Feedback</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Account &amp; Admin</h4>
+            <ul class="footer-links">
+              <li><a href="auth.html">Sign In / My Account</a></li>
+              <li><a href="admin.html">Admin Panel</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Lahore Studio</h4>
+            <ul class="footer-links">
+              <li>14-B MM Alam Road, Gulberg III, Lahore</li>
+              <li>hello@kaarwantravels.pk</li>
+              <li>+92 42 3578 4210</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Kaarwan Travels &amp; Tours. All rights reserved.</span>
+          <span>Web Development Technologies Project (CDE6501)</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/packages.js"></script>
+  </body>
+</html>

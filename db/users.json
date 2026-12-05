@@ -1,0 +1,11 @@
+[
+  {
+    "id": "usr-1001",
+    "name": "Abdullah Professional",
+    "email": "abdullah@kaarwan.pk",
+    "phone": "+92 300 4128901",
+    "password": "travel123",
+    "wishlist": ["hunza", "kyoto"],
+    "createdAt": "2026-09-01"
+  }
+]

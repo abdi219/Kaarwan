@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact &amp; Feedback | Kaarwan</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/kaarwan.css" />
+  </head>
+  <body>
+    <header class="site-header solid" id="siteHeader">
+      <div class="container nav-bar">
+        <a href="index.html" class="brand">Kaarwan</a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          Menu
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="index.html#gallery">Gallery</a>
+          <a href="packages.html">Packages</a>
+          <a href="booking.html" class="auth-only-link" style="display: none">Book a Trip</a>
+          <a href="contact.html" class="active">Contact</a>
+        </nav>
+
+        <div class="nav-actions" id="navAuthArea">
+          <a href="auth.html" class="btn btn-outline btn-sm" id="navLoginBtn">Sign In</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-banner">
+        <img src="images/editorial-story.jpg" alt="Sunlit courtyard with warm arches and brass tea service" class="page-banner-bg" />
+        <div class="page-banner-overlay"></div>
+        <div class="container">
+          <span class="eyebrow">Contact Us</span>
+          <h1>Contact &amp; Feedback</h1>
+          <p>
+            Have a question about a trip, want a group discount, or want to leave a
+            review? Send us a quick message below.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container two-col-layout">
+          <!-- Feedback / Contact Form -->
+          <div class="form-card">
+            <h2 style="margin-bottom: 1.5rem">Send a Message or Review</h2>
+
+            <div class="form-alert" id="contactAlert"></div>
+
+            <form id="contactForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="contactName">Your Name</label>
+                  <input type="text" id="contactName" name="name" placeholder="Full name" required />
+                  <span class="field-error" id="errContactName"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="contactEmail">Email Address</label>
+                  <input type="email" id="contactEmail" name="email" placeholder="you@example.com" required />
+                  <span class="field-error" id="errContactEmail"></span>
+                </div>
+
+                <div class="form-group full">
+                  <label for="contactTopic">Topic</label>
+                  <select id="contactTopic" name="topic">
+                    <option value="Custom Itinerary">Custom Itinerary Inquiry</option>
+                    <option value="Group Booking">Group or University Trip</option>
+                    <option value="Traveler Feedback">Traveler Feedback</option>
+                    <option value="General Support">General Support</option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <label>Experience Rating</label>
+                  <div class="rating-group" id="ratingGroup">
+                    <button type="button" class="rating-btn" data-rating="1">1</button>
+                    <button type="button" class="rating-btn" data-rating="2">2</button>
+                    <button type="button" class="rating-btn" data-rating="3">3</button>
+                    <button type="button" class="rating-btn" data-rating="4">4</button>
+                    <button type="button" class="rating-btn active" data-rating="5">5 / 5</button>
+                  </div>
+                </div>
+
+                <div class="form-group full">
+                  <label for="contactMessage">
+                    Message (<span id="charCount">0</span> / 300)
+                  </label>
+                  <textarea
+                    id="contactMessage"
+                    name="message"
+                    rows="5"
+                    maxlength="300"
+                    placeholder="Tell us about your travel dates, destination ideas, or feedback..."
+                    required
+                  ></textarea>
+                  <span class="field-error" id="errContactMessage"></span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="margin-top: 1.5rem">
+                Submit Message
+              </button>
+            </form>
+          </div>
+
+          <!-- Studio Info Card -->
+          <aside class="summary-card">
+            <span class="eyebrow">Visit Our Office</span>
+            <h3 style="margin-bottom: 1rem">Lahore Desk</h3>
+            <p style="margin-bottom: 1.5rem">
+              Messages and reviews are saved to our database and reviewed by our team
+              in the Admin Panel.
+            </p>
+
+            <div class="calc-line">
+              <span>Address</span>
+              <span style="text-align: right">14-B MM Alam Road, Gulberg III</span>
+            </div>
+            <div class="calc-line">
+              <span>Hours</span>
+              <span>Mon – Sat, 10 AM – 6 PM</span>
+            </div>
+            <div class="calc-line">
+              <span>Phone</span>
+              <span>+92 42 3578 4210</span>
+            </div>
+            <div class="calc-line">
+              <span>Email</span>
+              <span>hello@kaarwantravels.pk</span>
+            </div>
+            <p style="margin-top: 1.25rem; font-size: 0.84rem">
+              Staff? <a href="admin.html" class="text-link">Open Admin Panel &rarr;</a>
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Live Recent Reviews & Messages (Loaded from NoSQL db/messages.json) -->
+      <section class="section section-surface">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Live Feedback</span>
+              <h2>Recent Traveler Reviews</h2>
+              <p>Every review submitted above is saved to our database and appears right here.</p>
+            </div>
+          </div>
+          <div class="reviews-list-grid" id="liveReviewsGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="padding-top: 0">
+          <span>&copy; 2026 Kaarwan Travels &amp; Tours.</span>
+          <span><a href="index.html">Back to Home</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/contact.js"></script>
+  </body>
+</html>
