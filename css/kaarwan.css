@@ -2579,12 +2579,66 @@ p {
 }
 
 @media (max-width: 768px) {
+  body,
+  main {
+    overflow-x: clip;
+  }
+
+  .container {
+    width: 92%;
+  }
+
   .section {
-    padding: 3.5rem 0;
+    padding: 3rem 0;
+  }
+
+  .section-header {
+    margin-bottom: 1.5rem;
+    gap: 0.9rem;
+  }
+
+  h1 {
+    font-size: clamp(1.95rem, 7.5vw, 2.5rem);
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 6vw, 1.95rem);
+  }
+
+  p {
+    font-size: 0.92rem;
+  }
+
+  /* Compact Mobile Navbar */
+  .site-header {
+    padding: 0.85rem 0;
+  }
+
+  .brand {
+    font-size: 1.28rem;
   }
 
   .menu-toggle {
     display: inline-block;
+    padding: 0.36rem 0.72rem;
+    font-size: 0.8rem;
+    order: 3;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+    gap: 0.5rem;
+  }
+
+  .nav-actions .btn-sm {
+    padding: 0.42rem 0.8rem;
+    font-size: 0.76rem;
+  }
+
+  .user-pill {
+    padding: 0.32rem 0.65rem;
+    font-size: 0.74rem;
+    gap: 0.45rem;
   }
 
   .nav-links {
@@ -2596,9 +2650,10 @@ p {
     color: var(--ink);
     flex-direction: column;
     align-items: flex-start;
-    padding: 1.25rem 6%;
-    gap: 1rem;
+    padding: 1.15rem 5%;
+    gap: 0.85rem;
     border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
     display: none;
   }
 
@@ -2606,13 +2661,398 @@ p {
     display: flex;
   }
 
+  .nav-links a {
+    width: 100%;
+    padding: 0.25rem 0;
+    font-size: 0.95rem;
+  }
+
+  /* Compact Mobile Hero */
+  .hero {
+    height: auto;
+    min-height: 100svh;
+    max-height: none;
+    align-items: flex-end;
+    padding: 5.5rem 0 2.2rem;
+  }
+
+  .hero-inner {
+    padding-top: 1rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.94rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .hero-actions {
+    gap: 1rem;
+  }
+
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-top: 2rem;
+    padding-top: 1.1rem;
+  }
+
+  .hero-metric strong {
+    font-size: 0.98rem;
+  }
+
+  .hero-metric span {
+    font-size: 0.7rem;
+    line-height: 1.25;
+    display: block;
+  }
+
+  /* Swipeable Horizontal City Gallery on Mobile (No Endless Vertical Scroll) */
+  .gallery-controls,
+  .filter-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 0.25rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .gallery-controls::-webkit-scrollbar,
+  .filter-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gallery-controls .filter-btn,
+  .filter-pills .filter-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .pinterest-gallery {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .pinterest-gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .city-frame,
+  .shape-arch,
+  .shape-petal,
+  .shape-capsule,
+  .shape-leaf,
+  .shape-dome,
+  .shape-pillow {
+    flex: 0 0 80%;
+    height: 300px;
+    margin-top: 0;
+    scroll-snap-align: start;
+    border-radius: 32px 32px 16px 16px;
+  }
+
+  .shape-petal {
+    border-radius: 18px 56px 18px 56px;
+  }
+
+  .shape-leaf {
+    border-radius: 56px 18px 56px 18px;
+  }
+
+  .city-frame .card-overlay-top,
+  .shape-arch .card-overlay-top,
+  .shape-dome .card-overlay-top,
+  .shape-capsule .card-overlay-top,
+  .shape-petal .card-overlay-top,
+  .shape-leaf .card-overlay-top {
+    top: 0.9rem;
+    left: 1rem;
+    right: 1rem;
+    transform: none;
+    justify-content: space-between;
+  }
+
+  .city-frame .city-caption,
+  .shape-capsule .city-caption,
+  .shape-petal .city-caption,
+  .shape-leaf .city-caption,
+  .shape-dome .city-caption,
+  .shape-pillow .city-caption {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    flex-direction: row;
+    align-items: flex-end;
+    text-align: left;
+  }
+
+  /* Compact Photo Story Band */
+  .photo-band {
+    padding: 3.2rem 0;
+  }
+
+  .photo-band-inner {
+    gap: 1.8rem;
+  }
+
+  .journey-step {
+    padding: 0.95rem 1.05rem;
+  }
+
+  /* Compact Destination Spotlight: Horizontal Tabs + Clean Stage */
+  .atlas-grid {
+    gap: 1rem;
+  }
+
+  .atlas-list {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 0.6rem;
+    padding-bottom: 0.25rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .atlas-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .atlas-item {
+    width: auto;
+    flex-shrink: 0;
+    padding: 0.5rem 0.8rem;
+    gap: 0.6rem;
+    border-radius: 12px;
+  }
+
+  .atlas-thumb {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+  }
+
+  .atlas-name {
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .atlas-region,
+  .atlas-arrow {
+    display: none;
+  }
+
+  .atlas-stage {
+    min-height: 340px;
+  }
+
+  .atlas-details {
+    padding: 1.25rem;
+  }
+
+  .atlas-details h3 {
+    font-size: 1.3rem;
+  }
+
+  .atlas-facts {
+    gap: 0.65rem;
+    font-size: 0.78rem;
+    margin: 0.85rem 0 1rem;
+    padding: 0.7rem 0;
+  }
+
+  /* Compact Trip Cost Calculator on Mobile */
+  .concierge-grid {
+    gap: 1.5rem;
+  }
+
+  .dest-picker {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.55rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .dest-chip {
+    padding: 0.45rem;
+    gap: 0.5rem;
+  }
+
+  .dest-chip img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .dest-chip span {
+    font-size: 0.82rem;
+  }
+
+  .tier-picker {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .tier-btn {
+    padding: 0.65rem 0.55rem;
+  }
+
+  .tier-btn strong {
+    font-size: 0.86rem;
+  }
+
+  .tier-btn span {
+    font-size: 0.68rem;
+    line-height: 1.25;
+    display: block;
+  }
+
+  .stepper-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .stepper-box {
+    padding: 0.65rem 0.75rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .addon-toggle {
+    font-size: 0.78rem;
+    padding: 0.48rem 0.75rem;
+  }
+
+  .ledger-card,
+  .summary-card {
+    position: static;
+    padding: 1.35rem;
+  }
+
+  /* Swipeable Traveler Stories on Mobile */
+  .stories-bento {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 1rem;
+    padding-bottom: 0.4rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .stories-bento::-webkit-scrollbar {
+    display: none;
+  }
+
+  .story-photo-card,
+  .story-text-card {
+    flex: 0 0 84%;
+    min-height: 240px;
+    scroll-snap-align: start;
+    padding: 1.3rem;
+  }
+
+  /* Subpage Banners, Auth & Profile on Mobile */
+  .page-banner {
+    padding: 6rem 0 2.4rem;
+  }
+
+  .filter-bar {
+    padding: 0.85rem;
+    gap: 0.75rem;
+  }
+
+  .filter-controls {
+    width: 100%;
+  }
+
+  .filter-controls input,
+  .filter-controls select {
+    flex: 1;
+    min-width: 130px;
+  }
+
+  .auth-backdrop-section {
+    padding: 5.2rem 0 2.5rem;
+    align-items: flex-start;
+  }
+
+  .auth-portal-card {
+    border-radius: var(--radius-md);
+  }
+
+  .auth-brand-side {
+    padding: 1.35rem 1.4rem;
+    gap: 0.65rem;
+  }
+
+  .auth-arch-photo,
+  .auth-perks {
+    display: none;
+  }
+
+  .auth-brand-side h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .auth-form-side {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .profile-cover {
+    padding: 1.5rem 1.25rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .profile-avatar {
+    width: 54px;
+    height: 54px;
+    font-size: 1.4rem;
+  }
+
+  .profile-cover h2 {
+    font-size: 1.35rem;
+  }
+
+  .profile-sidebar {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 0.65rem;
+    gap: 0.45rem;
+    scrollbar-width: none;
+  }
+
+  .profile-sidebar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .profile-nav-btn {
+    width: auto;
+    white-space: nowrap;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.82rem;
+    gap: 0.5rem;
+  }
+
+  .profile-sidebar-divider {
+    display: none;
+  }
+
+  .profile-main-panel,
+  .form-card {
+    padding: 1.35rem;
+  }
+
   .packages-grid,
-  .pinterest-gallery,
   .saved-places-grid,
   .auth-form-grid,
-  .dest-picker,
-  .tier-picker,
-  .stepper-row,
   .form-grid,
   .bookings-list,
   .dash-stats-grid,
@@ -2622,7 +3062,11 @@ p {
     grid-template-columns: 1fr;
   }
 
-  .auth-form-side {
-    padding: 1.75rem 1.35rem;
+  .site-footer {
+    padding: 2.8rem 0 1.6rem;
+  }
+
+  .footer-grid {
+    gap: 1.6rem;
   }
 }
